@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
     { label: 'Feedback', href: '#feedback', sectionId: 'feedback' },
     { label: 'Process', href: '#process', sectionId: 'process' },
     { label: 'Why AI', href: '#why-ai', sectionId: 'why-ai' },
-    { label: 'Contact', href: '#contact', sectionId: 'contact' },
+    { label: 'Contact', href: '#about', sectionId: 'contact' },
   ] satisfies NavLinkItem[],
   navCta: {
     label: "Let's Connect",
