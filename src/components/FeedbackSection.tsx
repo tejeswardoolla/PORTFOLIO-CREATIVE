@@ -40,16 +40,16 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.feedback-hero-reveal',
-        { y: 26, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.1,
+          duration: 0.8,
+          stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 78%',
+            start: 'top 80%',
             once: true,
           },
         },
@@ -110,7 +110,7 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
           trigger: stage,
           pin: true,
           scrub: 0.9,
-          start: 'top 76px',
+          start: 'top top',
           end: () => `+=${Math.max(window.innerWidth * 1.65, 1900)}`,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -159,12 +159,10 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
     return () => scroller.removeEventListener('scroll', handleScroll);
   }, [isDesktopInteractive, totalSlides]);
 
-  // Refresh ScrollTrigger when feedback screenshots finish loading
   const handleImageLoad = useCallback(() => {
     ScrollTrigger.refresh();
   }, []);
 
-  // Programmatic slide navigation (works with desktop ScrollTrigger OR mobile swipe track)
   const goToSlide = useCallback(
     (targetIdx: number) => {
       const idx = Math.max(0, Math.min(totalSlides - 1, targetIdx));
@@ -221,47 +219,46 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_65%_55%_at_50%_15%,rgba(217,180,119,0.08),transparent_72%)]"
       />
 
-      {/* 1. Editorial Hero Introduction */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-24 pb-12 md:px-12 md:pt-32 md:pb-16">
-        <div className="grid grid-cols-1 items-end gap-8 border-b border-white/[0.08] pb-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="feedback-hero-reveal text-[11px] font-medium uppercase tracking-[0.32em] text-[#D9B477]/90">
-              {FEEDBACK_CONFIG.eyebrow}
-            </p>
-            <h2 className="feedback-hero-reveal mt-5 font-display text-[clamp(2.55rem,5.2vw,4.5rem)] font-normal leading-[1.01] tracking-[-0.02em] text-[#F5F0E8]">
-              {FEEDBACK_CONFIG.headingPrefix}{' '}
-              <em className="italic font-normal text-[#D9B477]">
-                {FEEDBACK_CONFIG.headingEmphasis}
-              </em>{' '}
-              {FEEDBACK_CONFIG.headingSuffix}
-            </h2>
-          </div>
-
-          <div className="feedback-hero-reveal flex flex-col items-start gap-4 lg:col-span-5 lg:items-end lg:text-right">
-            <p className="max-w-md text-sm leading-[1.75] text-[#A7A19A] md:text-[15px]">
-              {FEEDBACK_CONFIG.supportingText}
-            </p>
-            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-[#A7A19A]/75">
-              <span className="h-px w-7 bg-[#D9B477]/50" />
-              <span className="hidden lg:inline">SCROLL TO MOVE THROUGH EXHIBITION</span>
-              <span className="lg:hidden">SWIPE TO EXPLORE RESPONSES</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2A. Desktop 3D Scroll-Linked Horizontal Exhibition Stage */}
+      {/* 1. Desktop Unified Full-Viewport 3D Exhibition Stage (Heading + Track + HUD) */}
       <div
         ref={pinStageRef}
-        className="relative hidden lg:flex lg:h-[calc(100vh-76px)] lg:min-h-[600px] lg:flex-col lg:justify-between lg:overflow-hidden"
+        className="relative hidden lg:flex lg:h-screen lg:min-h-[660px] lg:flex-col lg:justify-between lg:overflow-hidden lg:pt-[84px]"
       >
         {/* Warm depth vignette behind active panel */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_65%_48%,rgba(217,180,119,0.065),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_65%_52%,rgba(217,180,119,0.065),transparent_70%)]"
         />
 
-        {/* Horizontal 3-slide track */}
+        {/* Editorial Hero Header locked cleanly at top of exhibition */}
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] shrink-0 px-12 pt-4">
+          <div className="grid grid-cols-12 items-end gap-8 border-b border-white/[0.08] pb-6">
+            <div className="col-span-7">
+              <p className="feedback-hero-reveal text-[11px] font-medium uppercase tracking-[0.32em] text-[#D9B477]/90">
+                {FEEDBACK_CONFIG.eyebrow}
+              </p>
+              <h2 className="feedback-hero-reveal mt-2.5 font-display text-[clamp(2.2rem,3.9vw,3.65rem)] font-normal leading-[1.02] tracking-[-0.02em] text-[#F5F0E8]">
+                {FEEDBACK_CONFIG.headingPrefix}{' '}
+                <em className="italic font-normal text-[#D9B477]">
+                  {FEEDBACK_CONFIG.headingEmphasis}
+                </em>{' '}
+                {FEEDBACK_CONFIG.headingSuffix}
+              </h2>
+            </div>
+
+            <div className="feedback-hero-reveal col-span-5 flex flex-col items-end gap-2.5 text-right">
+              <p className="max-w-md text-sm leading-[1.65] text-[#A7A19A]">
+                {FEEDBACK_CONFIG.supportingText}
+              </p>
+              <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-[#A7A19A]/75">
+                <span className="h-px w-7 bg-[#D9B477]/50" />
+                <span>SCROLL TO MOVE THROUGH EXHIBITION</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Horizontal 3-slide track directly beneath header */}
         <div className="relative flex w-full flex-1 items-center overflow-hidden">
           <div
             ref={trackRef}
@@ -272,7 +269,7 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
               return (
                 <div
                   key={slide.id}
-                  className="flex h-full w-full shrink-0 items-center px-6 py-6 md:px-12"
+                  className="flex h-full w-full shrink-0 items-center px-12 py-4"
                 >
                   <div
                     ref={(el) => {
@@ -291,15 +288,15 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
                         </p>
                       </div>
 
-                      <h3 className="mt-6 font-display text-[clamp(2.25rem,3.4vw,3.35rem)] font-normal leading-[1.05] tracking-[-0.02em] text-[#F5F0E8]">
+                      <h3 className="mt-4 font-display text-[clamp(2.1rem,3.1vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#F5F0E8]">
                         {slide.title}
                       </h3>
 
-                      <p className="mt-6 max-w-md text-base leading-[1.8] text-[#F5F0E8]/82 xl:text-[17px]">
+                      <p className="mt-4 max-w-md text-[15px] leading-[1.75] text-[#F5F0E8]/82 xl:text-base">
                         {slide.description}
                       </p>
 
-                      <div className="mt-8 flex items-center gap-3 border-t border-white/[0.08] pt-6">
+                      <div className="mt-6 flex items-center gap-3 border-t border-white/[0.08] pt-5">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#D9B477]/80" />
                         <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#A7A19A]">
                           {slide.scopeLabel}
@@ -360,7 +357,7 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
         </div>
 
         {/* Bottom Exhibition Controls & Position Indicator */}
-        <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 border-t border-white/[0.08] px-12 py-5">
+        <div className="relative z-20 mx-auto flex w-full max-w-[1440px] shrink-0 items-center justify-between gap-6 border-t border-white/[0.08] px-12 py-4">
           <div className="flex items-center gap-4">
             <span className="font-display text-2xl tabular-nums text-[#F5F0E8]">
               {activeSlide.index}
@@ -431,8 +428,30 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
         </div>
       </div>
 
-      {/* 2B. Mobile & Tablet Swipeable Horizontal Exhibition */}
+      {/* 2. Mobile & Tablet Editorial Intro + Swipeable Horizontal Exhibition */}
       <div className="relative pb-20 lg:hidden">
+        <div className="mx-auto max-w-[1440px] px-6 pt-24 pb-6 sm:px-10">
+          <div className="flex flex-col gap-5 border-b border-white/[0.08] pb-8">
+            <p className="feedback-hero-reveal text-[11px] font-medium uppercase tracking-[0.32em] text-[#D9B477]/90">
+              {FEEDBACK_CONFIG.eyebrow}
+            </p>
+            <h2 className="feedback-hero-reveal font-display text-[clamp(2.4rem,8vw,3.4rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[#F5F0E8]">
+              {FEEDBACK_CONFIG.headingPrefix}{' '}
+              <em className="italic font-normal text-[#D9B477]">
+                {FEEDBACK_CONFIG.headingEmphasis}
+              </em>{' '}
+              {FEEDBACK_CONFIG.headingSuffix}
+            </h2>
+            <p className="feedback-hero-reveal max-w-md text-sm leading-[1.7] text-[#A7A19A]">
+              {FEEDBACK_CONFIG.supportingText}
+            </p>
+            <div className="feedback-hero-reveal flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-[#A7A19A]/75">
+              <span className="h-px w-7 bg-[#D9B477]/50" />
+              <span>SWIPE TO EXPLORE RESPONSES</span>
+            </div>
+          </div>
+        </div>
+
         <div
           ref={mobileScrollerRef}
           className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -440,9 +459,9 @@ export function FeedbackSection({ onScrollToY }: FeedbackSectionProps) {
           {slides.map((slide, idx) => (
             <article
               key={slide.id}
-              className="w-full shrink-0 snap-center px-6 py-4 sm:px-10"
+              className="w-full shrink-0 snap-center px-6 py-2 sm:px-10"
             >
-              <div className="mx-auto flex max-w-2xl flex-col gap-6 rounded-2xl border border-white/[0.1] bg-[#0B0B0D]/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)] sm:p-7">
+              <div className="mx-auto flex max-w-2xl flex-col gap-5 rounded-2xl border border-white/[0.1] bg-[#0B0B0D]/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)] sm:p-7">
                 {/* Slide Header */}
                 <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
                   <div className="flex items-baseline gap-3">
