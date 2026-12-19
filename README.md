@@ -73,9 +73,9 @@ All films and showreels are available to watch in full on the **[Live Portfolio 
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
       <a href="https://tejeswar-portfolio-ten.vercel.app">
-        <img src="public/posters/suto_ad1_hin.jpg" alt="Suto Cafe — AI Advertisement" width="260" />
+        <img src="public/posters/suto_ad1_hin.jpg" alt="Suto Cafe — AI Advertisement" width="380" />
       </a>
       <br /><br />
       <strong>SUTO CAFE</strong>
@@ -84,20 +84,9 @@ All films and showreels are available to watch in full on the **[Live Portfolio 
       <br /><br />
       <sub>AI-powered cafe advertisement and promotional storytelling built around atmosphere, warmth, and brand character.</sub>
     </td>
-    <td width="33%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
       <a href="https://tejeswar-portfolio-ten.vercel.app">
-        <img src="public/posters/university_promotion.jpg" alt="Aditya University — Promotional Advertising Video" width="260" />
-      </a>
-      <br /><br />
-      <strong>ADITYA UNIVERSITY</strong>
-      <br />
-      <sub>PROMOTIONAL ADVERTISING FILM</sub>
-      <br /><br />
-      <sub>Promotional advertising video combining narrative framing and visual storytelling tailored for institutional outreach.</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <a href="https://tejeswar-portfolio-ten.vercel.app">
-        <img src="public/posters/painting_style.jpg" alt="Painting Style — Cinematic Creative Video" width="260" />
+        <img src="public/posters/painting_style.jpg" alt="Painting Style — Cinematic Creative Video" width="380" />
       </a>
       <br /><br />
       <strong>PAINTING STYLE</strong>
