@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
   navLinks: [
     { label: 'Home', href: '#home', sectionId: 'home' },
     { label: 'Portfolio', href: '#portfolio', sectionId: 'portfolio' },
-    { label: 'Achievements', href: '#achievements', sectionId: 'achievements' },
+    { label: 'Feedback', href: '#feedback', sectionId: 'feedback' },
     { label: 'Process', href: '#process', sectionId: 'process' },
     { label: 'Why AI', href: '#why-ai', sectionId: 'why-ai' },
     { label: 'Contact', href: '#contact', sectionId: 'contact' },

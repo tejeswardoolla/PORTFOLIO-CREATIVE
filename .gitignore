@@ -11,6 +11,9 @@ dist-ssr/
 /02_AI_Advertisements/
 /03_Video_Editing/
 
+# Raw uploaded feedback captures (active exhibition assets are served from public/feedback/)
+/feedback/
+
 # Logs
 logs/
 *.log

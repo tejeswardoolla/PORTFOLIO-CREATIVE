@@ -9,7 +9,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { EditingShowcase } from './components/EditingShowcase';
-import { AchievementsSection } from './components/AchievementsSection';
+import { FeedbackSection } from './components/FeedbackSection';
 import { ProcessSection } from './components/ProcessSection';
 import { IndustryPerspectives } from './components/IndustryPerspectives';
 import { AboutSection } from './components/AboutSection';
@@ -55,7 +55,7 @@ export function App() {
 
   // Track active navigation section via IntersectionObserver
   useEffect(() => {
-    const sectionIds = SITE_CONFIG.navLinks.map((item) => item.sectionId);
+    const sectionIds = [...SITE_CONFIG.navLinks.map((item) => item.sectionId), 'about'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -66,13 +66,13 @@ export function App() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+            setActiveSection(entry.target.id === 'about' ? 'contact' : entry.target.id);
           }
         }
       },
       {
         rootMargin: '-35% 0px -50% 0px',
-        threshold: 0.05,
+        threshold: 0,
       },
     );
 
@@ -104,6 +104,14 @@ export function App() {
     }
   }, []);
 
+  const handleScrollToY = useCallback((top: number) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(top);
+    } else {
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }, []);
+
   const handleSelectProject = useCallback((project: PortfolioProject) => {
     setModalMedia({
       title: project.title,
@@ -128,7 +136,7 @@ export function App() {
         <HeroSection onExploreWork={() => handleNavigate('#portfolio')} />
         <PortfolioSection onSelectProject={handleSelectProject} />
         <EditingShowcase onOpenModal={setModalMedia} />
-        <AchievementsSection />
+        <FeedbackSection onScrollToY={handleScrollToY} />
         <ProcessSection />
         <IndustryPerspectives />
         <AboutSection />
