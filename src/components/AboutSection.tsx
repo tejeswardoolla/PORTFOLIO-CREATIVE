@@ -176,7 +176,7 @@ export function AboutSection() {
                   src={SITE_CONFIG.about.portraitSrc}
                   alt={SITE_CONFIG.about.portraitAlt}
                   loading="lazy"
-                  className="h-full w-full object-cover object-[48.5%_center] grayscale contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="h-full w-full scale-[1.13] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.16]"
                 />
                 <div
                   aria-hidden="true"
