@@ -6,6 +6,11 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 
+# Uncompressed original videos (preserved locally on disk; compressed_videos/ is used for direct hosting)
+/01_Hero_Video/
+/02_AI_Advertisements/
+/03_Video_Editing/
+
 # Logs
 logs/
 *.log

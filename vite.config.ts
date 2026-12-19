@@ -8,6 +8,7 @@ const MEDIA_DIRS = ['01_Hero_Video', '02_AI_Advertisements', '03_Video_Editing']
 
 function portfolioMediaPlugin(): Plugin {
   const rootDir = __dirname;
+  const compressedRoot = path.resolve(rootDir, 'compressed_videos');
 
   function serveMediaFile(
     reqUrl: string | undefined,
@@ -15,21 +16,21 @@ function portfolioMediaPlugin(): Plugin {
     res: import('node:http').ServerResponse,
     next: () => void,
   ) {
-    if (!reqUrl || !reqUrl.startsWith('/media/')) {
+    if (!reqUrl || !reqUrl.startsWith('/compressed_videos/')) {
       next();
       return;
     }
 
     const cleanUrl = decodeURIComponent(reqUrl.split('?')[0]);
-    const relative = cleanUrl.replace(/^\/media\//, '');
+    const relative = cleanUrl.replace(/^\/compressed_videos\//, '');
     const topFolder = relative.split('/')[0];
     if (!MEDIA_DIRS.includes(topFolder)) {
       next();
       return;
     }
 
-    const filePath = path.resolve(rootDir, relative);
-    if (!filePath.startsWith(rootDir) || !fs.existsSync(filePath)) {
+    const filePath = path.resolve(compressedRoot, relative);
+    if (!filePath.startsWith(compressedRoot + path.sep) || !fs.existsSync(filePath)) {
       res.statusCode = 404;
       res.end('Not found');
       return;
@@ -55,7 +56,7 @@ function portfolioMediaPlugin(): Plugin {
       const match = /bytes=(\d+)-(\d*)/.exec(rangeHeader);
       if (match) {
         const start = parseInt(match[1], 10);
-        const end = match[2] ? Math.min(parseInt(match[2], 10), stat.size - 1) : stat.size - 1;
+        const end = mEnd(match[2], stat.size);
         if (start >= stat.size || start > end) {
           res.statusCode = 416;
           res.setHeader('Content-Range', `bytes */${stat.size}`);
@@ -93,16 +94,20 @@ function portfolioMediaPlugin(): Plugin {
       });
     },
     closeBundle() {
-      const distMedia = path.resolve(rootDir, 'dist', 'media');
+      const distCompressed = path.resolve(rootDir, 'dist', 'compressed_videos');
       for (const dir of MEDIA_DIRS) {
-        const src = path.resolve(rootDir, dir);
-        const dest = path.resolve(distMedia, dir);
+        const src = path.resolve(compressedRoot, dir);
+        const dest = path.resolve(distCompressed, dir);
         if (fs.existsSync(src)) {
           fs.cpSync(src, dest, { recursive: true, force: true });
         }
       }
     },
   };
+}
+
+function mEnd(endGroup: string, size: number): number {
+  return endGroup ? Math.min(parseInt(endGroup, 10), size - 1) : size - 1;
 }
 
 export default defineConfig({

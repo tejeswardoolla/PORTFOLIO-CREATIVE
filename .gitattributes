@@ -1,1 +1,2 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
+# Compressed videos (< 40 MB) are tracked directly as normal Git binary files (no Git LFS).
+*.mp4 binary

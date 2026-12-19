@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
     budgetUpright: 'AI ads',
     budgetItalic: 'at 1/8th of your traditional budget.',
     ctaLabel: 'VIEW MY WORK',
-    videoSrc: '/media/01_Hero_Video/PAINTING%20STYLE.mp4',
+    videoSrc: '/compressed_videos/01_Hero_Video/PAINTING%20STYLE.mp4',
     posterSrc: '/posters/painting_style.jpg',
     videoMeta: {
       width: 1920,
